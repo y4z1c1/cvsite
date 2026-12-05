@@ -2,9 +2,8 @@
 import { useEffect, useState } from 'react';
 import type { StatsPayload } from '../lib/liveStats';
 
-// Module-scoped so every ProjectCard on the page shares one request. The card
-// renders in two places at once (its own stage and, potentially, a chat
-// bubble), and without this each mount would fire its own fetch.
+// Module-scoped so every stats block on the page shares one request instead
+// of each mount firing its own fetch.
 let inflight: Promise<StatsPayload | null> | null = null;
 
 const load = (): Promise<StatsPayload | null> => {

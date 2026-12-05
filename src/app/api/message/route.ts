@@ -1,5 +1,5 @@
 import { Resend } from 'resend';
-import { CONTACT } from '@/lib/persona';
+import { CONTACT } from '@/lib/links';
 import { createRateLimiter, clientIp } from '@/lib/rateLimit';
 
 export const runtime = 'nodejs';
@@ -9,8 +9,7 @@ const MAX_NAME_CHARS = 120;
 const MAX_MESSAGE_CHARS = 4000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Much tighter than the chat route's 12/60s — each hit here sends a real
-// email, not just a model call.
+// Tight on purpose: each hit here sends a real email.
 const rateLimited = createRateLimiter({ limit: 3, windowMs: 600_000 });
 
 type Body = { name?: string; email?: string; message: string; company?: string };

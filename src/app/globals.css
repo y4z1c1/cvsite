@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens. The palette is the ONLY set of colors Tailwind knows
+   about (`--color-*: initial` wipes the defaults), so `bg-blue-500` and
+   friends simply don't exist here: any agent or person editing this
+   project stays on-palette by construction.
+   ------------------------------------------------------------------ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-*: initial;
+}
+
+@theme inline {
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunk: var(--paper-sunk);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-leaf-deep: var(--leaf-deep);
+  --color-leaf: var(--leaf);
+  --color-leaf-mid: var(--leaf-mid);
+  --color-leaf-light: var(--leaf-light);
+  --color-sage: var(--sage);
+  --color-clay: var(--clay);
+  --color-ochre: var(--ochre);
+
+  --font-display: var(--font-literata), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-literata), "Iowan Old Style", Georgia, serif;
+  --font-label: var(--font-literata), "Iowan Old Style", Georgia, serif;
+}
+
+@layer base {
+  :root {
+    /* paper */
+    --paper: #eee6d3;
+    --paper-raised: #f6f0e3;
+    --paper-sunk: #e3d8bf;
+    /* ink: a green-black, never pure black */
+    --ink: #1c2920;
+    --ink-soft: #4b5a4e;
+    --ink-faint: #7c877a;
+    --rule: rgb(28 41 32 / 0.16);
+    /* leaves */
+    --leaf-deep: #1e3b2b;
+    --leaf: #2d573f;
+    --leaf-mid: #4c7a58;
+    --leaf-light: #8daa86;
+    --sage: #b8c9aa;
+    --vein: rgb(238 230 211 / 0.4);
+    --vein-strong: rgb(228 222 176 / 0.75);
+    --print: #c4d1b2;
+    --stem: #6f7d55;
+    --stem-deep: #55623f;
+    /* accents */
+    --clay: #b4573a;
+    --clay-deep: #7e3520;
+    --clay-soft: #dc9a7a;
+    --ochre: #c99a3e;
+    --bract: #2b3150;
+    --petal: #fcf9f1;
+    --tongue: #6f8fc8;
+    /* ui */
+    --btn: #1e3b2b;
+    --btn-ink: #f6f0e3;
+    --grain: 0.34;
+    --grain-blend: multiply;
+    --shadow: 28 41 32;
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    --paper: #111b15;
+    --paper-raised: #17241c;
+    --paper-sunk: #0c140f;
+    --ink: #ebe3cf;
+    --ink-soft: #b2baa6;
+    --ink-faint: #7e897a;
+    --rule: rgb(235 227 207 / 0.14);
+    --leaf-deep: #1b3527;
+    --leaf: #2b5039;
+    --leaf-mid: #4a7552;
+    --leaf-light: #7fa077;
+    --sage: #5f7b5a;
+    --vein: rgb(235 227 207 / 0.22);
+    --vein-strong: rgb(235 227 207 / 0.42);
+    --print: #1c2f24;
+    --stem: #56633f;
+    --stem-deep: #46522f;
+    --clay: #c8714f;
+    --clay-deep: #6e301d;
+    --clay-soft: #e3a283;
+    --ochre: #c99a3e;
+    --bract: #3b4677;
+    --petal: #f2ecdb;
+    --tongue: #86a6dc;
+    --btn: #d3dfc4;
+    --btn-ink: #111b15;
+    --grain: 0.2;
+    --grain-blend: soft-light;
+    --shadow: 0 0 0;
+    color-scheme: dark;
+  }
+
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  /* Paper grain over everything, illustrations included — it's what makes
+     the flat leaves read as printed rather than vector. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: var(--grain);
+    mix-blend-mode: var(--grain-blend);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .14  0 0 0 0 .1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  ::selection {
+    background: var(--sage);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--clay);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  em {
+    font-style: italic;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.012em;
+  }
+
+  /* Small print: dates, taglines, link rows. Same book face, set in italic
+     the way a book sets its captions. */
+  .label {
+    font-family: var(--font-label);
+    font-size: 0.875rem;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .label-caps {
+    font-family: var(--font-label);
+    font-size: 0.875rem;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* The whole page is one narrow column with room on both sides. */
+  .page {
+    margin-inline: auto;
+    max-width: 42rem;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 640px) {
+    .page {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Full-bleed footer picture with a plain straight top edge. */
+  .footer-art {
+    position: relative;
+    width: 100vw;
+    height: clamp(22rem, 44vw, 38rem);
+    margin-inline: calc(50% - 50vw);
+    pointer-events: none;
+  }
+  .footer-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 75%;
+  }
+  .footer-art-dark,
+  [data-theme="dark"] .footer-art-light {
+    display: none;
+  }
+  [data-theme="dark"] .footer-art-dark {
+    display: block;
+  }
+
+  /* The cursor-following portrait (Avatar.tsx). Frames are stacked and only
+     the active one shows; on top of the discrete swap, a small tilt driven by
+     --ax/--ay (written every frame by useCursorDirection) smooths the steps
+     between frames into one motion. */
+  .avatar {
+    position: relative;
+    display: block;
+    width: clamp(5.5rem, 24vw, 7.5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background: color-mix(in oklab, var(--sage) 55%, var(--paper));
+    box-shadow: inset 0 0 0 1px var(--rule);
+    transform: perspective(600px) rotateY(calc(var(--ax, 0) * 7deg)) rotateX(calc(var(--ay, 0) * -5deg));
+    transition: transform 0.18s ease-out;
+  }
+  .avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .avatar img.is-active {
+    opacity: 1;
+  }
+
+  /* Links underline like a pencil stroke: thin, offset, thickening on hover. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+    transition: text-decoration-color 0.2s, text-decoration-thickness 0.2s, color 0.2s;
+  }
+  .link:hover {
+    text-decoration-color: var(--clay);
+    text-decoration-thickness: 2px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border-radius: 999px;
+    padding: 0.8rem 1.35rem 0.75rem;
+    font-weight: 600;
+    font-size: 0.97rem;
+    line-height: 1;
+    background: var(--btn);
+    color: var(--btn-ink);
+    border: 1px solid var(--btn);
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s, color 0.2s;
+  }
+  .btn:hover {
+    transform: translateY(-2px) rotate(-1deg);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: color-mix(in oklab, var(--ink) 35%, transparent);
+  }
+  .btn-ghost:hover {
+    background: color-mix(in oklab, var(--ink) 6%, transparent);
+  }
+
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--ink) 30%, transparent);
+    border-radius: 0;
+    padding: 0.7rem 0.1rem;
+    color: var(--ink);
+    font: inherit;
+    transition: border-color 0.2s;
+  }
+  .field::placeholder {
+    color: var(--ink-faint);
+  }
+  .field:focus {
+    outline: none;
+    border-bottom-color: var(--leaf-mid);
+    box-shadow: 0 1px 0 var(--leaf-mid);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion. Everything below is decorative and switched off for people
+   who ask their OS for less motion.
+   ------------------------------------------------------------------ */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.js [data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+.rise {
+  animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rise-delay, 0s) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
+  .avatar { transform: none; transition: none; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .btn:hover { transform: none; }
+}

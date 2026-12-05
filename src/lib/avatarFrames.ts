@@ -1,6 +1,6 @@
 // The 13 head-turn frames of the hero avatar, and the mapping from a bucketed
 // cursor direction to one of them. Single source of truth shared by
-// useCursorDirection (which picks a frame) and AvatarTracker (which renders
+// useCursorDirection (which picks a frame) and Avatar (which renders
 // the stack) so the two can't drift apart.
 //
 // Grid is deliberately asymmetric: horizontal cursor travel dominates, and the

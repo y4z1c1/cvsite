@@ -13,7 +13,7 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 # NEXT_PUBLIC_* values are inlined into the client bundle at build time, so
 # they arrive as build args (from GitHub secrets in CI), not runtime env.
-# FAL_KEY is server-side only and injected by Coolify at runtime instead.
+# Server-side keys (RESEND_API_KEY) are injected by Coolify at runtime instead.
 ARG NEXT_PUBLIC_UMAMI_SRC
 ARG NEXT_PUBLIC_UMAMI_WEBSITE_ID
 ENV NEXT_PUBLIC_UMAMI_SRC=$NEXT_PUBLIC_UMAMI_SRC \

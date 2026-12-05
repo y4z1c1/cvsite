@@ -1,6 +1,10 @@
 import type { MetadataRoute } from 'next';
 
-// Single-page site — one URL, so crawlers stop 404ing on /sitemap.xml.
+// One page, two languages.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: 'https://yusufanilyazici.com', changeFrequency: 'monthly', priority: 1 }];
+  const languages = { en: 'https://yusufanilyazici.com', tr: 'https://yusufanilyazici.com/tr' };
+  return [
+    { url: languages.en, changeFrequency: 'monthly', priority: 1, alternates: { languages } },
+    { url: languages.tr, changeFrequency: 'monthly', priority: 0.8, alternates: { languages } },
+  ];
 }
