@@ -1,30 +1,17 @@
-'use client';
-import { useState } from 'react';
-import Chat from '../components/Chat';
-import Stages from '../components/Stages';
-import StageNav from '../components/StageNav';
-import SiteControls from '../components/SiteControls';
-import { StageProvider } from '../context/StageContext';
-import { useScrollVelocity } from '../hooks/useScrollVelocity';
-import { AuroraBackground } from '../components/ui/aurora-background';
+import type { Metadata } from 'next';
+import Home from '@/components/Home';
+import { COPY } from '@/content/copy';
 
-const App = () => {
-  const [chatOpen, setChatOpen] = useState(false);
-  useScrollVelocity();
+const c = COPY.en.meta;
 
-  return (
-    <main className="page">
-      <AuroraBackground className="z-[-2]" />
-      <div className="grain" aria-hidden />
-      <StageProvider>
-        <Stages />
-        <StageNav />
-        {/* inside the provider: the chat face reads whether the hero avatar is in view */}
-        <Chat open={chatOpen} onOpen={() => setChatOpen(true)} onClose={() => setChatOpen(false)} />
-      </StageProvider>
-      <SiteControls />
-    </main>
-  );
+export const metadata: Metadata = {
+  title: c.title,
+  description: c.description,
+  alternates: { canonical: '/', languages: { en: '/', tr: '/tr' } },
+  openGraph: { title: c.title, description: c.description, url: '/', locale: 'en_US' },
+  twitter: { title: c.title, description: c.description },
 };
 
-export default App;
+export default function Page() {
+  return <Home lang="en" />;
+}

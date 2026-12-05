@@ -1,7 +1,6 @@
 // Liveness probe for the Docker HEALTHCHECK and Coolify's zero-downtime swap.
-// Deliberately dependency-free: it must stay green when fal.ai is down, so a
-// third-party outage degrades the chat instead of dropping the whole container
-// out of the proxy.
+// Deliberately dependency-free: a Resend outage should break the contact
+// form, not drop the whole container out of the proxy.
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 

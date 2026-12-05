@@ -1,100 +1,89 @@
-import type { IconType } from 'react-icons';
-import {
-  DiPython, DiJava, DiReact, DiJavascript1, DiMongodb,
-} from 'react-icons/di';
-import {
-  SiTypescript, SiSolidity, SiDjango, SiMysql, SiSui, SiSpring, SiSpringboot,
-  SiVuedotjs, SiNodedotjs, SiNextdotjs, SiSupabase, SiDocker, SiGithubactions,
-  SiCloudflare, SiHetzner, SiTailwindcss, SiC, SiCplusplus, SiSharp,
-  SiUnity, SiHtml5, SiPostgresql, SiThreedotjs,
-} from 'react-icons/si';
-import { FaBriefcase, FaGraduationCap, FaChartLine, FaServer } from 'react-icons/fa';
-// react-icons has no Adobe icons in the `si` set — the tabler (`tb`) set does.
-// TbApi (not the literal fa/FaSoap bar-of-soap glyph) for SOAP web services.
-import {
-  TbBrandAdobePremier, TbBrandAdobeAfterEffect, TbBrandAdobePhotoshop, TbApi,
-} from 'react-icons/tb';
-
+// Plain labels, no logos: the new design is type-only on purpose.
 export type TechId =
   | 'python' | 'java' | 'typescript' | 'javascript' | 'react' | 'vue'
   | 'spring' | 'spring-boot' | 'django' | 'solidity' | 'sui' | 'node'
   | 'mongodb' | 'mysql' | 'postgresql' | 'soap'
   | 'nextjs' | 'supabase' | 'docker' | 'github-actions' | 'cloudflare'
   | 'hetzner' | 'coolify' | 'tailwind' | 'ml' | 'threejs'
-  | 'c' | 'cpp' | 'csharp' | 'unity' | 'html-css'
-  | 'premiere' | 'after-effects' | 'photoshop';
+  | 'kotlin' | 'android' | 'opengl';
 
-export const TECH_ICONS: Record<TechId, { label: string; Icon: IconType }> = {
-  python: { label: 'Python', Icon: DiPython },
-  java: { label: 'Java', Icon: DiJava },
-  typescript: { label: 'TypeScript', Icon: SiTypescript },
-  javascript: { label: 'JavaScript', Icon: DiJavascript1 },
-  react: { label: 'React', Icon: DiReact },
-  vue: { label: 'Vue.js', Icon: SiVuedotjs },
-  spring: { label: 'Java Spring', Icon: SiSpring },
-  'spring-boot': { label: 'Spring Boot', Icon: SiSpringboot },
-  django: { label: 'Django', Icon: SiDjango },
-  solidity: { label: 'Solidity', Icon: SiSolidity },
-  sui: { label: 'Sui Move', Icon: SiSui },
-  node: { label: 'Node.js', Icon: SiNodedotjs },
-  mongodb: { label: 'MongoDB', Icon: DiMongodb },
-  mysql: { label: 'MySQL', Icon: SiMysql },
-  postgresql: { label: 'PostgreSQL', Icon: SiPostgresql },
-  soap: { label: 'SOAP Web Services', Icon: TbApi },
-  nextjs: { label: 'Next.js', Icon: SiNextdotjs },
-  supabase: { label: 'Supabase', Icon: SiSupabase },
-  docker: { label: 'Docker', Icon: SiDocker },
-  'github-actions': { label: 'GitHub Actions', Icon: SiGithubactions },
-  cloudflare: { label: 'Cloudflare', Icon: SiCloudflare },
-  hetzner: { label: 'Hetzner', Icon: SiHetzner },
-  coolify: { label: 'Coolify', Icon: FaServer },
-  tailwind: { label: 'Tailwind CSS', Icon: SiTailwindcss },
-  ml: { label: 'Machine Learning', Icon: FaChartLine },
-  threejs: { label: 'three.js', Icon: SiThreedotjs },
-  c: { label: 'C', Icon: SiC },
-  cpp: { label: 'C++', Icon: SiCplusplus },
-  csharp: { label: 'C#', Icon: SiSharp },
-  unity: { label: 'Unity', Icon: SiUnity },
-  'html-css': { label: 'HTML/CSS', Icon: SiHtml5 },
-  premiere: { label: 'Adobe Premiere Pro', Icon: TbBrandAdobePremier },
-  'after-effects': { label: 'Adobe After Effects', Icon: TbBrandAdobeAfterEffect },
-  photoshop: { label: 'Adobe Photoshop', Icon: TbBrandAdobePhotoshop },
+export const TECH: Record<TechId, string> = {
+  python: 'Python',
+  java: 'Java',
+  typescript: 'TypeScript',
+  javascript: 'JavaScript',
+  react: 'React',
+  vue: 'Vue.js',
+  spring: 'Java Spring',
+  'spring-boot': 'Spring Boot',
+  django: 'Django',
+  solidity: 'Solidity',
+  sui: 'Sui Move',
+  node: 'Node.js',
+  mongodb: 'MongoDB',
+  mysql: 'MySQL',
+  postgresql: 'PostgreSQL',
+  soap: 'SOAP services',
+  nextjs: 'Next.js',
+  supabase: 'Supabase',
+  docker: 'Docker',
+  'github-actions': 'GitHub Actions',
+  cloudflare: 'Cloudflare',
+  hetzner: 'Hetzner',
+  coolify: 'Coolify',
+  tailwind: 'Tailwind CSS',
+  ml: 'machine learning',
+  threejs: 'three.js',
+  kotlin: 'Kotlin',
+  android: 'Android TV',
+  opengl: 'OpenGL',
 };
 
-export { FaBriefcase, FaGraduationCap };
+type L10n = { en: string; tr: string };
 
-// Single source of truth for the skills section — grouped for display, but
-// still keying off TECH_ICONS so labels/icons never drift.
-export const SKILL_GROUPS: { id: string; label: { en: string; tr: string }; items: TechId[] }[] = [
+// "How I work" — replaces the old logo grid. Grouped by where the tools are
+// used rather than by language, because in the agent era the language is the
+// least interesting part. Single source for the site and the CV.
+export const CRAFT: { id: string; label: L10n; items: L10n[] }[] = [
   {
-    id: 'languages',
-    label: { en: 'Languages', tr: 'Diller' },
-    items: ['python', 'java', 'c', 'cpp', 'csharp', 'typescript', 'javascript'],
+    id: 'work',
+    label: { en: 'At work', tr: 'İşte' },
+    items: [
+      { en: 'Java Spring & Spring Boot', tr: 'Java Spring & Spring Boot' },
+      { en: 'Vue.js', tr: 'Vue.js' },
+      { en: 'PostgreSQL', tr: 'PostgreSQL' },
+      { en: 'SOAP services', tr: 'SOAP servisleri' },
+    ],
   },
   {
-    id: 'frontend',
-    label: { en: 'Frontend', tr: 'Frontend' },
-    items: ['react', 'vue', 'nextjs', 'threejs', 'tailwind', 'html-css'],
+    id: 'own',
+    label: { en: 'On my own', tr: 'Kendi projelerimde' },
+    items: [
+      { en: 'TypeScript & Next.js', tr: 'TypeScript & Next.js' },
+      { en: 'Python', tr: 'Python' },
+      { en: 'Kotlin for Android TV', tr: 'Android TV için Kotlin' },
+      { en: 'three.js, Supabase', tr: 'three.js, Supabase' },
+    ],
   },
   {
-    id: 'backend',
-    label: { en: 'Backend & Data', tr: 'Backend & Veri' },
-    items: ['node', 'spring', 'spring-boot', 'django', 'mysql', 'postgresql', 'mongodb', 'supabase', 'soap'],
+    id: 'ships',
+    label: { en: 'Ships on', tr: 'Yayına aldığım yer' },
+    items: [
+      { en: 'Docker & GitHub Actions', tr: 'Docker & GitHub Actions' },
+      { en: 'Hetzner + Coolify', tr: 'Hetzner + Coolify' },
+      { en: 'Cloudflare in front', tr: 'Önünde Cloudflare' },
+      { en: 'self-hosted, on a budget', tr: 'kendi sunucumda, bütçe dostu' },
+    ],
   },
   {
-    id: 'blockchain',
-    label: { en: 'Blockchain', tr: 'Blockchain' },
-    items: ['solidity', 'sui'],
-  },
-  {
-    id: 'infra',
-    label: { en: 'Infra & DevOps', tr: 'Altyapı & DevOps' },
-    items: ['docker', 'github-actions', 'cloudflare', 'hetzner', 'coolify'],
-  },
-  {
-    id: 'other',
-    label: { en: 'Other', tr: 'Diğer' },
-    items: ['unity', 'ml', 'premiere', 'after-effects', 'photoshop'],
+    id: 'ai',
+    label: { en: 'With AI', tr: 'Yapay zekayla' },
+    items: [
+      { en: 'Claude Code, every day', tr: 'Claude Code, her gün' },
+      { en: 'agents write, I review', tr: 'ajanlar yazar, ben review ederim' },
+      { en: 'LLMs inside products', tr: 'ürünlerin içinde LLM' },
+      { en: 'OpenAI, OpenRouter, fal.ai', tr: 'OpenAI, OpenRouter, fal.ai' },
+    ],
   },
 ];
 
@@ -112,8 +101,6 @@ export type Position = {
 export type Experience = Position & {
   id: string;
   company: string;
-  /** Filename stem looked up as /logos/{logoId}.png; '' or a missing file falls back to a generic icon. */
-  logoId: string;
   kind: 'work' | 'education';
   tech: TechId[];
   /** Earlier stints at the same company, newest first — rendered nested beneath the current role. */
@@ -127,7 +114,6 @@ export const EXPERIENCES: Experience[] = [
     role: { en: 'Junior Associate Software Developer', tr: 'Junior Associate Yazılım Geliştirici' },
     employmentType: { en: 'Full-time', tr: 'Tam zamanlı' },
     date: { en: 'Aug 2026 – Present', tr: 'Ağu 2026 – Günümüz' },
-    logoId: 'turkish-technology',
     kind: 'work',
     tech: ['java', 'spring', 'spring-boot', 'vue', 'postgresql', 'soap'],
     bullets: {
@@ -163,7 +149,6 @@ export const EXPERIENCES: Experience[] = [
     company: 'RiskOptima WealthTech Corp.',
     role: { en: 'Software Developer', tr: 'Yazılım Geliştirici' },
     date: { en: 'Jul 2025 – Oct 2025', tr: 'Tem 2025 – Eki 2025' },
-    logoId: 'riskoptima',
     kind: 'work',
     tech: ['python', 'ml'],
     bullets: {
@@ -184,7 +169,6 @@ export const EXPERIENCES: Experience[] = [
     company: 'SuiCityP2E',
     role: { en: 'Blockchain Developer', tr: 'Blockchain Geliştiricisi' },
     date: { en: 'Aug 2024 – Jul 2025', tr: 'Ağu 2024 – Tem 2025' },
-    logoId: 'suicity',
     kind: 'work',
     tech: ['sui', 'react', 'typescript', 'node', 'mongodb'],
     bullets: {
@@ -205,7 +189,6 @@ export const EXPERIENCES: Experience[] = [
     company: 'Freelance',
     role: { en: 'Full-Stack Developer', tr: 'Full-Stack Geliştirici' },
     date: { en: 'Sep 2022 – May 2024', tr: 'Eyl 2022 – May 2024' },
-    logoId: '', // no logo — renders the generic briefcase
     kind: 'work',
     tech: ['react', 'solidity', 'javascript'],
     bullets: {
@@ -224,7 +207,6 @@ export const EXPERIENCES: Experience[] = [
     company: 'Boğaziçi University',
     role: { en: 'B.Sc. Computer Engineering', tr: 'Bilgisayar Mühendisliği Lisans' },
     date: { en: 'Sep 2021 – Jun 2026', tr: 'Eyl 2021 – Haz 2026' },
-    logoId: 'bogazici',
     kind: 'education',
     tech: [],
     bullets: {
@@ -237,7 +219,6 @@ export const EXPERIENCES: Experience[] = [
     company: 'Sakarya Cevat Ayhan Science High School',
     role: { en: 'High School Diploma', tr: 'Lise Diploması' },
     date: { en: 'Sep 2017 – Jun 2021', tr: 'Eyl 2017 – Haz 2021' },
-    logoId: 'sakarya-fen',
     kind: 'education',
     tech: [],
     bullets: {

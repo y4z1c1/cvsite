@@ -1,0 +1,140 @@
+/* Device frames for project screenshots: laptop, TV, phone.
+   Pure CSS, sized off their own width (cqw) so a frame looks the same at
+   any size. Generic shapes on purpose — no brand's hardware. */
+
+/* In the components layer so Tailwind utilities (absolute, w-*) win. */
+@layer components {
+  .device {
+    container-type: inline-size;
+    position: relative;
+    filter: drop-shadow(0 18px 22px rgb(28 41 32 / 0.16)) drop-shadow(0 2px 3px rgb(28 41 32 / 0.12));
+  }
+  .device img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  /* Laptop: dark lid with a thin bezel, light aluminium base with a notch. */
+  .device-laptop .lid {
+    position: relative;
+    margin-inline: 6.5%;
+    padding: 2.1cqw 2.1cqw 2.6cqw;
+    border-radius: 2.2cqw 2.2cqw 0.6cqw 0.6cqw;
+    background: #1b1c1e;
+    box-shadow: inset 0 0 0 0.25cqw #3b3c40;
+  }
+  .device-laptop .lid::before {
+    content: '';
+    position: absolute;
+    top: 0.85cqw;
+    left: 50%;
+    width: 0.55cqw;
+    height: 0.55cqw;
+    border-radius: 50%;
+    background: #3a3c40;
+    transform: translateX(-50%);
+  }
+  .device-laptop .screen {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 0.35cqw;
+    background: #000;
+  }
+  .device-laptop .base {
+    position: relative;
+    height: 2.3cqw;
+    border-radius: 0.3cqw 0.3cqw 2.5cqw 2.5cqw / 0.3cqw 0.3cqw 100% 100%;
+    background: linear-gradient(#e7e4dd, #c9c5bc 55%, #a9a59c);
+  }
+  .device-laptop .base::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 15%;
+    height: 42%;
+    border-radius: 0 0 1cqw 1cqw;
+    background: linear-gradient(#b5b1a8, #cfcbc2);
+    transform: translateX(-50%);
+  }
+
+  /* TV: near-borderless panel on a slim centre stand. */
+  .device-tv .panel {
+    padding: 0.75cqw;
+    border-radius: 0.7cqw;
+    background: #111;
+    box-shadow: inset 0 0 0 0.2cqw #2a2a2a;
+  }
+  .device-tv .screen {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 0.2cqw;
+    background: #000;
+  }
+  .device-tv .stand {
+    position: relative;
+    height: 5.5cqw;
+  }
+  .device-tv .stand::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4cqw;
+    height: 4.6cqw;
+    background: linear-gradient(90deg, #262626, #3a3a3a 50%, #262626);
+    transform: translateX(-50%);
+  }
+  .device-tv .stand::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 30%;
+    height: 1cqw;
+    border-radius: 0.5cqw 0.5cqw 0.3cqw 0.3cqw;
+    background: linear-gradient(#3a3a3a, #1d1d1d);
+    transform: translateX(-50%);
+  }
+  /* A screen with nothing to show yet. */
+  .device-tv .screen.empty,
+  .device-laptop .screen.empty {
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 50% 40%, #2a2f2b, #121513 70%);
+    color: #8d968e;
+    font: 500 2.2cqw/1.3 ui-monospace, monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Phone: rounded slab, punch-hole camera. */
+  .device-phone .body {
+    padding: 3.4cqw;
+    border-radius: 15cqw;
+    background: #18191a;
+    box-shadow: inset 0 0 0 0.9cqw #2c2d2f;
+  }
+  .device-phone .screen {
+    position: relative;
+    aspect-ratio: 9 / 19.5;
+    overflow: hidden;
+    border-radius: 11.5cqw;
+    background: #000;
+  }
+  .device-phone .screen::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 3cqw;
+    left: 50%;
+    width: 6cqw;
+    height: 6cqw;
+    border-radius: 50%;
+    background: #0b0b0b;
+    transform: translateX(-50%);
+  }
+}

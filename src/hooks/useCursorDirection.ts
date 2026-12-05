@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { frameFor, GLANCE_KEYS, type FrameKey } from '../lib/avatarFrames';
+import { frameFor, GLANCE_KEYS, type FrameKey } from '@/lib/avatarFrames';
 
 // Normalised distance from the avatar's centre at which the head steps to the
 // next yaw/pitch bucket. HYSTERESIS widens whichever band we're currently in,
@@ -40,8 +40,8 @@ function bucket(v: number, stops: number[], prev: number): number {
  *
  * The tilt is written imperatively rather than returned as state on purpose:
  * it updates every frame, and pushing that through React would mean ~60
- * re-renders a second. Only the discrete frame key — which changes rarely — is
- * state. Same trade-off as useScrollVelocity's `--vblur`.
+ * re-renders a second. Only the discrete frame key, which changes rarely, is
+ * state.
  */
 export function useCursorDirection(
   ref: React.RefObject<HTMLElement>,

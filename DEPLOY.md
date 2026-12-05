@@ -53,7 +53,6 @@ the client bundle):
 
 | Var | Notes |
 | --- | --- |
-| `FAL_KEY` | fal.ai key, format `<uuid>:<secret>`. Without it `/api/chat` returns 500. |
 | `RESEND_API_KEY` | Resend API key. Without it `/api/message` returns 500 (the "leave a message" form fails with a generic error client-side). |
 
 ### 5. Sending domain
@@ -66,7 +65,7 @@ needed here as long as that domain stays verified in the same Resend account.
 
 ## Notes
 
-- **Rate limiting is in-process.** `src/app/api/chat/route.ts` keeps its window
+- **Rate limiting is in-process.** `src/lib/rateLimit.ts` keeps its window
   in memory, which is correct here because Coolify runs one long-lived
   container. If this is ever scaled to multiple replicas or moved to a
   serverless host, each instance gets its own window — swap in Upstash Redis
@@ -75,5 +74,5 @@ needed here as long as that domain stays verified in the same Resend account.
   Umami's Postgres on 4GB + a 2GB swapfile. This container adds roughly
   150–250MB. Check `free -h` and `docker stats` before and after the first
   deploy.
-- **Health check is dependency-free** on purpose — a fal.ai outage degrades the
-  chat instead of dropping the container out of the proxy.
+- **Health check is dependency-free** on purpose — a Resend outage breaks the
+  contact form instead of dropping the container out of the proxy.
