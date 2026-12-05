@@ -1,6 +1,6 @@
 % Yusuf Anıl Yazıcı — one-page CV (Overleaf design).
 % Build: ./cv/build.sh (pdflatex; asserts one page; copies to public/).
-% Content mirrors src/lib/career.ts, src/lib/projects.ts and src/lib/persona.ts —
+% Content mirrors src/lib/career.ts (EXPERIENCES, CRAFT), and src/lib/projects.ts —
 % when those change, change this too.
 
 \documentclass{article}
@@ -88,6 +88,19 @@
 \end{itemize}
 
 %=======================
+% PROJECTS
+%=======================
+\hrule
+\vspace{0.1em}
+\section*{Selected Projects}
+\vspace{-0.5em}
+\begin{itemize}
+    \item \textbf{Boğaziçi Çim} (\href{https://bogazicicim.com}{bogazicicim.com}) -- Course, teacher and club reviews plus a forum for Boğaziçi students; built and run solo. 7,000+ users, 19,000+ reviews, 59,000+ forum posts. Next.js, TypeScript, Supabase, self-hosted with Docker on Hetzner behind Cloudflare.
+    \item \textbf{OpenTikTok} (\href{https://github.com/y4z1c1/opentiktok}{github.com/y4z1c1/opentiktok}) -- Open-source TikTok app for Android TV and Google TV with its own remote-first video player; under 400 KB.
+    \item \textbf{Falcon Launcher} (\href{https://github.com/y4z1c1/falcon-launcher}{github.com/y4z1c1/falcon-launcher}) -- Apple TV--style Google TV home screen in Kotlin: album-art OpenGL background, Now Playing, WiZ smart lights on a 3D floor plan.
+\end{itemize}
+
+%=======================
 % SKILLS
 %=======================
 \hrule
@@ -95,11 +108,11 @@
 \section*{Skills}
 \vspace{-0.5em}
 \begin{itemize}
-    \item \textbf{Languages:} Python, Java, C, C++, C\#, TypeScript, JavaScript, Solidity, Sui Move
-    \item \textbf{Frontend:} React, Vue.js, Next.js, three.js, Tailwind CSS, HTML/CSS
-    \item \textbf{Backend \& Data:} Node.js, Java Spring, Spring Boot, Django, MySQL, PostgreSQL, MongoDB, Supabase, SOAP Web Services
-    \item \textbf{Infra \& DevOps:} Docker, GitHub Actions, Cloudflare, Hetzner, Coolify
-    \item \textbf{Other:} Machine Learning, Unity, Adobe Premiere Pro, After Effects, Photoshop
+    \item \textbf{AI-native development:} Claude Code daily (plan, delegate to agents, review every diff); LLM features in production (OpenAI, OpenRouter, fal.ai)
+    \item \textbf{Backend:} Java, Spring, Spring Boot, PostgreSQL, SOAP web services, Node.js
+    \item \textbf{Frontend:} Vue.js, React, Next.js, TypeScript, three.js
+    \item \textbf{Also:} Python, Kotlin (Android TV), Solidity, Sui Move, machine learning
+    \item \textbf{Infra \& DevOps:} Docker, GitHub Actions, Cloudflare, Hetzner, Coolify, Supabase
 \end{itemize}
 
 %=======================
