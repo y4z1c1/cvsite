@@ -19,7 +19,7 @@ const SITE_URL = 'https://yusufanilyazici.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Yusuf Anıl Yazıcı — software engineer',
+  title: 'Yusuf Anıl Yazıcı — computer engineer',
   openGraph: { siteName: 'Yusuf Anıl Yazıcı', type: 'profile' },
   twitter: { card: 'summary_large_image' },
 };
@@ -28,7 +28,7 @@ const PERSON_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Yusuf Anıl Yazıcı',
-  jobTitle: 'Software Engineer',
+  jobTitle: 'Computer Engineer',
   url: SITE_URL,
   email: 'mailto:yusufanilyazici@gmail.com',
   sameAs: ['https://github.com/y4z1c1', 'https://www.linkedin.com/in/y4z1c1/'],

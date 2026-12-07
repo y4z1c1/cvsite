@@ -7,9 +7,9 @@ export type Lang = 'en' | 'tr';
 export const COPY = {
   en: {
     meta: {
-      title: 'Yusuf Anıl Yazıcı — software engineer',
+      title: 'Yusuf Anıl Yazıcı — computer engineer',
       description:
-        'Software engineer in Istanbul. I build products end to end, with AI agents as my pair. Work, projects, and how to reach me.',
+        'Computer engineer in Istanbul. I build products end to end, with AI agents as my pair. Work, projects, and how to reach me.',
     },
     nav: {
       other: 'TR',
@@ -19,7 +19,7 @@ export const COPY = {
     },
     hero: {
       portrait: 'Portrait of Yusuf Anıl Yazıcı',
-      role: 'Software engineer',
+      role: 'Computer engineer',
       place: 'Şişli, İstanbul',
       lede: 'I build products end to end: idea, backend, frontend, infra, and the part where real people use them. These days I build them with AI agents.',
       now: 'Now',
@@ -49,16 +49,12 @@ export const COPY = {
       invalidEmail: "That email address doesn't look right.",
       again: 'Write another',
     },
-    footer: {
-      grown: 'Grown in Istanbul.',
-      type: 'Set in Literata.',
-    },
   },
   tr: {
     meta: {
-      title: 'Yusuf Anıl Yazıcı — yazılım mühendisi',
+      title: 'Yusuf Anıl Yazıcı — bilgisayar mühendisi',
       description:
-        "İstanbul'da yazılım mühendisi. Ürünleri uçtan uca, yapay zeka ajanlarıyla birlikte geliştiriyorum. Deneyim, projeler ve bana nasıl ulaşılır.",
+        "İstanbul'da bilgisayar mühendisi. Ürünleri uçtan uca, yapay zeka ajanlarıyla birlikte geliştiriyorum. Deneyim, projeler ve bana nasıl ulaşılır.",
     },
     nav: {
       other: 'EN',
@@ -68,7 +64,7 @@ export const COPY = {
     },
     hero: {
       portrait: "Yusuf Anıl Yazıcı'nın portresi",
-      role: 'Yazılım mühendisi',
+      role: 'Bilgisayar mühendisi',
       place: 'Şişli, İstanbul',
       lede: 'Ürünleri uçtan uca geliştiriyorum: fikir, backend, frontend, altyapı ve gerçek insanların onları kullandığı o kısım. Bugünlerde bunu yapay zeka ajanlarıyla birlikte yapıyorum.',
       now: 'Şu an',
@@ -97,10 +93,6 @@ export const COPY = {
       rateLimited: 'Birkaç tane gönderdin bile. Birkaç dakika bekle.',
       invalidEmail: 'Bu e-posta adresi doğru görünmüyor.',
       again: 'Bir tane daha yaz',
-    },
-    footer: {
-      grown: "İstanbul'da yetişti.",
-      type: 'Literata ile dizildi.',
     },
   },
 } as const;

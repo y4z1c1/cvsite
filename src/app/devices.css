@@ -1,6 +1,6 @@
 /* Device frames for project screenshots: laptop, TV, phone.
    Pure CSS, sized off their own width (cqw) so a frame looks the same at
-   any size. Generic shapes on purpose — no brand's hardware. */
+   any size. Laptop and TV are generic; the phone is iPhone-style. */
 
 /* In the components layer so Tailwind utilities (absolute, w-*) win. */
 @layer components {
@@ -111,30 +111,82 @@
     text-transform: uppercase;
   }
 
-  /* Phone: rounded slab, punch-hole camera. */
+  /* Phone: iPhone-style — slim black bezel, titanium rim, side buttons, and a
+     status bar with the Dynamic Island so the camera never covers the app. */
   .device-phone .body {
-    padding: 3.4cqw;
-    border-radius: 15cqw;
-    background: #18191a;
-    box-shadow: inset 0 0 0 0.9cqw #2c2d2f;
+    position: relative;
+    padding: 2.6cqw;
+    border-radius: 16cqw;
+    background: #0d0d0e;
+    box-shadow:
+      0 0 0 0.9cqw #8e8a84,
+      0 0 0 1.3cqw #5d5a55,
+      inset 0 0 0 0.5cqw #232325;
+  }
+  /* Side buttons: action + volume on the left, power on the right. */
+  .device-phone .body::before,
+  .device-phone .body::after {
+    content: '';
+    position: absolute;
+    width: 1.4cqw;
+    border-radius: 0.6cqw;
+    background: #6f6b65;
+  }
+  .device-phone .body::before {
+    left: -2.4cqw;
+    top: 20%;
+    height: 7%;
+    box-shadow: 0 9cqw 0 #6f6b65, 0 20cqw 0 #6f6b65;
+  }
+  .device-phone .body::after {
+    right: -2.4cqw;
+    top: 27%;
+    height: 12%;
   }
   .device-phone .screen {
     position: relative;
+    display: flex;
+    flex-direction: column;
     aspect-ratio: 9 / 19.5;
     overflow: hidden;
-    border-radius: 11.5cqw;
-    background: #000;
+    border-radius: 13.4cqw;
+    background: #fff;
   }
-  .device-phone .screen::before {
-    content: '';
+  .device-phone .status {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 13cqw;
+    padding: 1.2cqw 7.5cqw 0 9.5cqw;
+    color: #111;
+    font: 600 4.6cqw/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+  .device-phone .island {
     position: absolute;
-    z-index: 1;
-    top: 3cqw;
+    top: 2.6cqw;
     left: 50%;
-    width: 6cqw;
-    height: 6cqw;
-    border-radius: 50%;
-    background: #0b0b0b;
+    width: 30cqw;
+    height: 8.6cqw;
+    border-radius: 999px;
+    background: #000;
     transform: translateX(-50%);
+  }
+  .device-phone .icons {
+    display: flex;
+    align-items: center;
+    gap: 1.4cqw;
+  }
+  .device-phone .icons svg {
+    display: block;
+    height: 3.6cqw;
+    width: auto;
+    fill: currentColor;
+  }
+  .device-phone .screen img {
+    flex: 1;
+    min-height: 0;
   }
 }
