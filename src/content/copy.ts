@@ -49,10 +49,6 @@ export const COPY = {
       invalidEmail: "That email address doesn't look right.",
       again: 'Write another',
     },
-    footer: {
-      grown: 'Grown in Istanbul.',
-      type: 'Set in Literata.',
-    },
   },
   tr: {
     meta: {
@@ -97,10 +93,6 @@ export const COPY = {
       rateLimited: 'Birkaç tane gönderdin bile. Birkaç dakika bekle.',
       invalidEmail: 'Bu e-posta adresi doğru görünmüyor.',
       again: 'Bir tane daha yaz',
-    },
-    footer: {
-      grown: "İstanbul'da yetişti.",
-      type: 'Literata ile dizildi.',
     },
   },
 } as const;

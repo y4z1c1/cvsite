@@ -189,11 +189,21 @@
     }
   }
 
-  /* Full-bleed footer picture with a plain straight top edge. */
+  /* Full-bleed footer picture with no top edge. The plants are cut out of
+     their background in the image files themselves: leaves stay solid with
+     crisp silhouettes, and only the background fades out towards the top,
+     so the leaves grow straight out of the page. */
   .footer-art {
     position: relative;
     width: 100vw;
-    height: clamp(22rem, 44vw, 38rem);
+    /* The picture is 3:2 and bottom-anchored, and its top 27% is empty sky.
+       At 56vw tall the crop never reaches the tallest leaf (it would below
+       ~48.5vw), and there is always a strip of sky left above the leaves, so
+       they never run into the sign-off. The 24rem floor makes the leaves
+       bigger on phones (sides are cropped instead). Past ~2100px wide the cap
+       starts to trim the tallest leaf tip. */
+    height: clamp(24rem, 56vw, 64rem);
+    margin-top: -2vw;
     margin-inline: calc(50% - 50vw);
     pointer-events: none;
   }
@@ -203,7 +213,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 75%;
+    object-position: center bottom;
   }
   .footer-art-dark,
   [data-theme="dark"] .footer-art-light {

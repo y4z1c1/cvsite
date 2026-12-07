@@ -24,9 +24,11 @@ function Contact({ lang }: { lang: Lang }) {
 
 // Footer art: grainy illustrations made with ChatGPT image generation, one
 // per theme. Only the visible one loads (the other is display:none + lazy).
+// The "-cut" files have the plants cut out: leaves are fully opaque, and only
+// the picture's own background fades to transparent towards the top.
 const ART = {
-  light: { name: 'leaves', w: [900, 1536] },
-  dark: { name: 'night', w: [900, 1536] },
+  light: { name: 'leaves-cut', w: [900, 1536] },
+  dark: { name: 'night-cut', w: [900, 1536] },
 };
 
 function ArtImg({ name, w, className }: { name: string; w: number[]; className: string }) {
@@ -44,20 +46,17 @@ function ArtImg({ name, w, className }: { name: string; w: number[]; className: 
   );
 }
 
-// The footer is the picture itself: it starts on a straight edge below the
-// contact section, and the sign-off is set on its sky.
-function Footer({ lang }: { lang: Lang }) {
-  const c = COPY[lang].footer;
+// The © line sits on the page itself, and the plants grow up out of the
+// page right below it (the picture's background is faded out in the file).
+function Footer() {
   return (
     <footer className="relative mt-24 sm:mt-28">
+      <div className="relative z-10 pt-[clamp(2rem,5vw,4rem)]">
+        <p className="label text-ink-soft">© {new Date().getFullYear()} Yusuf Anıl Yazıcı</p>
+      </div>
       <div className="footer-art" aria-hidden="true">
         <ArtImg {...ART.light} className="footer-art-light" />
         <ArtImg {...ART.dark} className="footer-art-dark" />
-      </div>
-      <div className="absolute inset-x-0 top-0 pt-[clamp(2rem,5vw,4rem)]">
-        <p className="display text-[1.35rem] font-[500] italic">{c.grown}</p>
-        <p className="label mt-2 text-ink-soft">{c.type}</p>
-        <p className="label mt-1 text-ink-soft">© {new Date().getFullYear()} Yusuf Anıl Yazıcı</p>
       </div>
     </footer>
   );
@@ -77,7 +76,7 @@ export default function Home({ lang }: { lang: Lang }) {
         <Education lang={lang} />
         <Contact lang={lang} />
       </main>
-      <Footer lang={lang} />
+      <Footer />
       <Reveal />
     </div>
   );
