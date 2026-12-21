@@ -241,9 +241,17 @@
     opacity: 0;
     user-select: none;
     -webkit-user-drag: none;
+    /* Breathing: the shoulders rise a hair and settle, from the bottom edge.
+       Every frame runs the same animation, so a swap never breaks the rhythm. */
+    transform-origin: 50% 100%;
+    animation: avatar-breathe 4.8s ease-in-out infinite;
   }
   .avatar img.is-active {
     opacity: 1;
+  }
+  @keyframes avatar-breathe {
+    0%, 100% { transform: none; }
+    45% { transform: translateY(-0.6%) scale(1.012); }
   }
 
   /* Links underline like a pencil stroke: thin, offset, thickening on hover. */
@@ -334,6 +342,7 @@
   html { scroll-behavior: auto; }
   .rise { animation: none; }
   .avatar { transform: none; transition: none; }
+  .avatar img { animation: none; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .btn:hover { transform: none; }
 }
