@@ -17,12 +17,12 @@ export default function Hero({ lang }: { lang: Lang }) {
         {c.role} · <span lang="tr">{c.place}</span>
       </p>
       <h1
-        className="display rise mt-4 text-[clamp(2.75rem,10vw,4.25rem)] font-[600] leading-[0.95] tracking-[-0.03em]"
+        className="display rise mt-4 text-[clamp(2.75rem,10vw,4.25rem)] font-bold leading-[0.95] tracking-[-0.04em]"
         style={delay(0.08)}
       >
         Yusuf Anıl
         <br />
-        <em className="font-[400] text-leaf dark:text-leaf-light">Yazıcı</em>
+        <em className="font-normal text-leaf dark:text-leaf-light">Yazıcı</em>
       </h1>
 
       <p className="rise mt-8 text-[1.13rem] leading-relaxed text-ink-soft" style={delay(0.16)}>

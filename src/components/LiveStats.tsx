@@ -15,7 +15,7 @@ export default function LiveStats({ stats, lang }: { stats: Project['stats']; la
         const value = (s.metricKey ? live?.metrics[s.metricKey] : undefined) ?? s.value;
         return (
           <span key={s.label.en} className="whitespace-nowrap">
-            <span className="display font-[560] tabular-nums text-leaf dark:text-leaf-light">{nf.format(value)}</span>{' '}
+            <span className="display font-bold tabular-nums text-leaf dark:text-leaf-light">{nf.format(value)}</span>{' '}
             <span className="label text-ink-faint">{s.label[lang]}</span>
           </span>
         );

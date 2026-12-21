@@ -31,9 +31,10 @@
   --color-clay: var(--clay);
   --color-ochre: var(--ochre);
 
-  --font-display: var(--font-literata), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-literata), "Iowan Old Style", Georgia, serif;
-  --font-label: var(--font-literata), "Iowan Old Style", Georgia, serif;
+  /* The one and only typeface. Tailwind's font-sans/font-mono both resolve to
+     it, so no utility can bring a second face back. */
+  --font-sans: var(--font-courier), "Courier New", Courier, monospace;
+  --font-mono: var(--font-courier), "Courier New", Courier, monospace;
 }
 
 @layer base {
@@ -155,23 +156,15 @@
 }
 
 @layer components {
+  /* Headings: same face as the body, pulled in a touch so the wide
+     typewriter letters still read as one word at large sizes. */
   .display {
-    font-family: var(--font-display);
-    font-optical-sizing: auto;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.02em;
   }
 
-  /* Small print: dates, taglines, link rows. Same book face, set in italic
-     the way a book sets its captions. */
-  .label {
-    font-family: var(--font-label);
-    font-size: 0.875rem;
-    font-style: italic;
-    line-height: 1.5;
-  }
-
+  /* Small print: dates, taglines, link rows. Same face, in italic. */
+  .label,
   .label-caps {
-    font-family: var(--font-label);
     font-size: 0.875rem;
     font-style: italic;
     line-height: 1.5;
@@ -272,7 +265,7 @@
     gap: 0.55rem;
     border-radius: 999px;
     padding: 0.8rem 1.35rem 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.97rem;
     line-height: 1;
     background: var(--btn);
