@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { Literata } from 'next/font/google';
+import { Courier_Prime } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 import './devices.css';
 import { Providers } from './providers';
 
-// One typeface for everything, like a book: Literata, with its optical-size
-// axis so headings and small print each get the cut drawn for them.
-const literata = Literata({
+// One typeface for everything: Courier Prime, a typewriter face in the
+// Courier New mould, drawn for screens. latin-ext covers ı, ş and ğ.
+const courier = Courier_Prime({
   subsets: ['latin', 'latin-ext'],
-  axes: ['opsz'],
+  weight: ['400', '700'],
   style: ['normal', 'italic'],
-  variable: '--font-literata',
+  variable: '--font-courier',
   display: 'swap',
 });
 
@@ -47,7 +47,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={literata.variable} suppressHydrationWarning>
+    <html lang="en" className={courier.variable} suppressHydrationWarning>
       <head>
         {/* Reveal-on-scroll only hides content once we know JS will reveal it. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

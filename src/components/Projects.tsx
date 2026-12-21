@@ -29,7 +29,7 @@ export default function Projects({ lang }: { lang: Lang }) {
             className="scroll-mt-8 border-t border-rule py-8 first:border-t-0 first:pt-0 last:pb-0"
           >
             <div>
-              <h3 className="display text-[1.35rem] font-[600] leading-snug">{p.name}</h3>
+              <h3 className="display text-[1.35rem] font-bold leading-snug">{p.name}</h3>
               <p className="label text-ink-faint">{p.tagline[lang]}</p>
               <p className="mt-2.5 text-[0.97rem] text-ink-soft">{p.description[lang]}</p>
               {p.stats.length ? <LiveStats stats={p.stats.slice(0, 3)} lang={lang} /> : null}
@@ -55,7 +55,7 @@ export function Craft({ lang }: { lang: Lang }) {
   const c = COPY[lang].craft;
   return (
     <Section id="craft" title={c.title}>
-      <p className="display text-[1.3rem] font-[380] italic leading-[1.4]">{c.statement}</p>
+      <p className="display text-[1.3rem] font-normal italic leading-[1.4]">{c.statement}</p>
       <dl className="mt-7 divide-y divide-rule border-y border-rule">
         {CRAFT.map((g) => (
           <div key={g.id} className="grid gap-x-4 gap-y-0.5 py-3 sm:grid-cols-[9.5rem_1fr]">

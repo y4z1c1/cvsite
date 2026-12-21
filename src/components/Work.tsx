@@ -10,7 +10,7 @@ const row = 'border-t border-rule py-6 first:border-t-0 first:pt-0 last:pb-0';
 function Heading({ title, date }: { title: string; date: string }) {
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h3 className="display text-[1.22rem] font-[500] leading-snug">{title}</h3>
+      <h3 className="display text-[1.22rem] font-bold leading-snug">{title}</h3>
       <span className="label text-ink-faint">{date}</span>
     </div>
   );
