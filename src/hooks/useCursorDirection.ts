@@ -12,7 +12,10 @@ const HYSTERESIS = 0.04;
 // How often the cached avatar centre is refreshed while the pointer is moving.
 const REMEASURE_MS = 200;
 
-// Touch devices: glance somewhere at random, hold, then return to centre.
+// Glancing around on its own: on touch screens all the time, with a mouse
+// once the cursor has sat still for IDLE_MS. Glance somewhere at random, hold,
+// look back, wait, repeat.
+const IDLE_MS = 3500;
 const GLANCE_MIN_MS = 2500;
 const GLANCE_MAX_MS = 5000;
 const GLANCE_HOLD_MS = 900;
@@ -35,7 +38,8 @@ function bucket(v: number, stops: number[], prev: number): number {
 
 /**
  * Picks which avatar frame should be showing based on where the cursor is
- * relative to `ref`, and writes the continuous `--ax` / `--ay` offsets straight
+ * relative to `ref` (or, on touch screens and while the cursor sits still, a
+ * random glance), and writes the continuous `--ax` / `--ay` offsets straight
  * onto that element for the CSS parallax tilt.
  *
  * The tilt is written imperatively rather than returned as state on purpose:
@@ -65,24 +69,30 @@ export function useCursorDirection(
       setFrame(next);
     };
 
-    // ---- touch devices: no cursor to follow, so glance around on a timer ----
-    if (window.matchMedia('(pointer: coarse)').matches) {
+    // Glance at a random frame, hold, look back at home(), repeat until stopped.
+    const startGlancing = (home: FrameKey, firstDelay: number) => {
       let holdTimer: ReturnType<typeof setTimeout>;
       let nextTimer: ReturnType<typeof setTimeout>;
-      const schedule = () => {
+      const schedule = (delay: number) => {
         nextTimer = setTimeout(() => {
-          apply(GLANCE_KEYS[Math.floor(Math.random() * GLANCE_KEYS.length)]);
+          const others = GLANCE_KEYS.filter((k) => k !== home);
+          apply(others[Math.floor(Math.random() * others.length)]);
           holdTimer = setTimeout(() => {
-            apply('c');
-            schedule();
+            apply(home);
+            schedule(GLANCE_MIN_MS + Math.random() * (GLANCE_MAX_MS - GLANCE_MIN_MS));
           }, GLANCE_HOLD_MS);
-        }, GLANCE_MIN_MS + Math.random() * (GLANCE_MAX_MS - GLANCE_MIN_MS));
+        }, delay);
       };
-      schedule();
+      schedule(firstDelay);
       return () => {
         clearTimeout(holdTimer);
         clearTimeout(nextTimer);
       };
+    };
+
+    // ---- touch devices: no cursor to follow, so glance around on a timer ----
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      return startGlancing('c', GLANCE_MIN_MS + Math.random() * (GLANCE_MAX_MS - GLANCE_MIN_MS));
     }
 
     // ---- pointer devices: follow the cursor ----
@@ -93,6 +103,18 @@ export function useCursorDirection(
     let cx = 0;
     let cy = 0;
     let lastMeasure = 0;
+
+    // The frame the cursor asks for; idle glances come back to it.
+    let cursorFrame: FrameKey = frameRef.current;
+    let stopGlancing: (() => void) | null = null;
+    let idleTimer: ReturnType<typeof setTimeout>;
+    const armIdle = () => {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        stopGlancing = startGlancing(cursorFrame, 0);
+      }, IDLE_MS);
+    };
+    armIdle();
 
     const measure = () => {
       const r = el.getBoundingClientRect();
@@ -132,12 +154,18 @@ export function useCursorDirection(
       pitchRef.current = pitchRaw;
 
       // pitchRaw is in cursor space (+1 = cursor below); frameFor wants +1 = looking up
-      apply(frameFor(yaw, -pitchRaw));
+      cursorFrame = frameFor(yaw, -pitchRaw);
+      apply(cursorFrame);
     };
 
     const onMove = (e: PointerEvent) => {
       px = e.clientX;
       py = e.clientY;
+      if (stopGlancing) {
+        stopGlancing();
+        stopGlancing = null;
+      }
+      armIdle();
       if (queued) return;
       queued = true;
       raf = requestAnimationFrame(tick);
@@ -149,6 +177,8 @@ export function useCursorDirection(
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('resize', measure);
       cancelAnimationFrame(raf);
+      clearTimeout(idleTimer);
+      stopGlancing?.();
       el.style.removeProperty('--ax');
       el.style.removeProperty('--ay');
     };

@@ -31,9 +31,10 @@
   --color-clay: var(--clay);
   --color-ochre: var(--ochre);
 
-  --font-display: var(--font-literata), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-literata), "Iowan Old Style", Georgia, serif;
-  --font-label: var(--font-literata), "Iowan Old Style", Georgia, serif;
+  /* The one and only typeface. Tailwind's font-sans/font-mono both resolve to
+     it, so no utility can bring a second face back. */
+  --font-sans: var(--font-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-serif), Georgia, "Times New Roman", serif;
 }
 
 @layer base {
@@ -125,6 +126,17 @@
     overflow-x: clip;
   }
 
+  /* The page is one screen with nothing to scroll, so on a phone the type
+     comes down a size to fit. */
+  @media (max-width: 639px) {
+    html {
+      font-size: 15px;
+    }
+    body {
+      line-height: 1.45;
+    }
+  }
+
   /* Paper grain over everything, illustrations included — it's what makes
      the flat leaves read as printed rather than vector. */
   body::after {
@@ -155,23 +167,14 @@
 }
 
 @layer components {
+  /* Headings: same face as the body, pulled in a touch. */
   .display {
-    font-family: var(--font-display);
-    font-optical-sizing: auto;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.01em;
   }
 
-  /* Small print: dates, taglines, link rows. Same book face, set in italic
-     the way a book sets its captions. */
-  .label {
-    font-family: var(--font-label);
-    font-size: 0.875rem;
-    font-style: italic;
-    line-height: 1.5;
-  }
-
+  /* Small print: dates, taglines, link rows. Same face, in italic. */
+  .label,
   .label-caps {
-    font-family: var(--font-label);
     font-size: 0.875rem;
     font-style: italic;
     line-height: 1.5;
@@ -180,7 +183,7 @@
   /* The whole page is one narrow column with room on both sides. */
   .page {
     margin-inline: auto;
-    max-width: 42rem;
+    max-width: 48rem;
     padding-inline: 1.5rem;
   }
   @media (min-width: 640px) {
@@ -230,7 +233,8 @@
   .avatar {
     position: relative;
     display: block;
-    width: clamp(5.5rem, 24vw, 7.5rem);
+    width: 3.5rem;
+    flex-shrink: 0;
     aspect-ratio: 1;
     border-radius: 50%;
     overflow: hidden;
@@ -248,9 +252,17 @@
     opacity: 0;
     user-select: none;
     -webkit-user-drag: none;
+    /* Breathing: the shoulders rise a hair and settle, from the bottom edge.
+       Every frame runs the same animation, so a swap never breaks the rhythm. */
+    transform-origin: 50% 100%;
+    animation: avatar-breathe 4.8s ease-in-out infinite;
   }
   .avatar img.is-active {
     opacity: 1;
+  }
+  @keyframes avatar-breathe {
+    0%, 100% { transform: none; }
+    45% { transform: translateY(-0.6%) scale(1.012); }
   }
 
   /* Links underline like a pencil stroke: thin, offset, thickening on hover. */
@@ -272,7 +284,7 @@
     gap: 0.55rem;
     border-radius: 999px;
     padding: 0.8rem 1.35rem 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.97rem;
     line-height: 1;
     background: var(--btn);
@@ -341,6 +353,7 @@
   html { scroll-behavior: auto; }
   .rise { animation: none; }
   .avatar { transform: none; transition: none; }
+  .avatar img { animation: none; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .btn:hover { transform: none; }
 }

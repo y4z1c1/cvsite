@@ -1,45 +1,42 @@
 import { COPY, type Lang } from '@/content/copy';
-import { EXPERIENCES } from '@/lib/career';
+import { EXPERIENCES, type Experience } from '@/lib/career';
 import Section from './Section';
 
 const WORK = EXPERIENCES.filter((e) => e.kind === 'work');
-const EDUCATION = EXPERIENCES.filter((e) => e.kind === 'education');
+// Only the degree: the page is one screen long.
+const EDUCATION = EXPERIENCES.filter((e) => e.id === 'bogazici');
 
-const row = 'border-t border-rule py-6 first:border-t-0 first:pt-0 last:pb-0';
+// "2025 –" or "2022 – 2024": the years an entry spans, counting earlier
+// stints at the same company. Months are in the CV.
+function years(e: Experience) {
+  const all = [e, ...(e.previousPositions ?? [])].flatMap((p) => p.date.en.match(/\d{4}/g) ?? []).map(Number);
+  const from = Math.min(...all);
+  if (e.date.en.includes('Present')) return `${from} –`;
+  const to = Math.max(...all);
+  return from === to ? `${from}` : `${from} – ${to}`;
+}
 
-function Heading({ title, date }: { title: string; date: string }) {
+// One entry: where, when, and (when there is room) as what.
+function Rows({ items, lang }: { items: Experience[]; lang: Lang }) {
   return (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h3 className="display text-[1.22rem] font-[500] leading-snug">{title}</h3>
-      <span className="label text-ink-faint">{date}</span>
-    </div>
+    <ul className="space-y-1 sm:space-y-2">
+      {items.map((e) => (
+        <li key={e.id}>
+          <div className="flex items-baseline justify-between gap-x-4">
+            <h3 className="truncate font-bold sm:whitespace-normal">{e.company}</h3>
+            <span className="label shrink-0 text-ink-faint">{years(e)}</span>
+          </div>
+          <p className="hidden text-[0.9rem] leading-snug text-ink-soft sm:block">{e.role[lang]}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 export default function Work({ lang }: { lang: Lang }) {
-  const c = COPY[lang].work;
   return (
-    <Section id="work" title={c.title}>
-      <ul>
-        {WORK.map((e) => (
-          <li key={e.id} className={row}>
-            <Heading title={e.role[lang]} date={e.date[lang]} />
-            <p className="text-ink-soft">{e.company}</p>
-            <ul className="mt-3 space-y-1 text-[0.97rem] text-ink-soft">
-              {e.bullets[lang].map((b) => (
-                <li key={b} className="relative pl-4 before:absolute before:left-0 before:text-leaf-mid before:content-['–']">
-                  {b}
-                </li>
-              ))}
-            </ul>
-            {e.previousPositions?.map((p) => (
-              <p key={p.date.en} className="label mt-3 text-ink-faint">
-                {c.earlier}: {p.role[lang]}, {p.date[lang]}
-              </p>
-            ))}
-          </li>
-        ))}
-      </ul>
+    <Section id="work" title={COPY[lang].work.title}>
+      <Rows items={WORK} lang={lang} />
     </Section>
   );
 }
@@ -47,14 +44,7 @@ export default function Work({ lang }: { lang: Lang }) {
 export function Education({ lang }: { lang: Lang }) {
   return (
     <Section id="education" title={COPY[lang].roots.title}>
-      <ul>
-        {EDUCATION.map((e) => (
-          <li key={e.id} className={row}>
-            <Heading title={e.company} date={e.date[lang]} />
-            <p className="text-ink-soft">{e.role[lang]}</p>
-          </li>
-        ))}
-      </ul>
+      <Rows items={EDUCATION} lang={lang} />
     </Section>
   );
 }
