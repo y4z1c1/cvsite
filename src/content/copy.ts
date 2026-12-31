@@ -9,7 +9,7 @@ export const COPY = {
     meta: {
       title: 'Yusuf Anıl Yazıcı — computer engineer',
       description:
-        'Computer engineer in Istanbul. I build products end to end, with AI agents as my pair. Work, projects, and how to reach me.',
+        'Computer engineer in Istanbul. Where I work, a few things I have made, and how to reach me.',
     },
     nav: {
       other: 'TR',
@@ -21,7 +21,7 @@ export const COPY = {
       portrait: 'Portrait of Yusuf Anıl Yazıcı',
       role: 'Computer engineer',
       place: 'Şişli, İstanbul',
-      lede: 'I build products end to end: idea, backend, frontend, infra, and the part where real people use them. These days I build them with AI agents.',
+      lede: 'I work as a software developer at Turkish Technology, and make small things of my own on the side.',
       now: 'Now',
       nowText: 'full-time at Turkish Technology',
       hello: 'Say hello',
@@ -36,8 +36,8 @@ export const COPY = {
     },
     roots: { title: 'Education' },
     contact: {
-      title: 'Say hello',
-      lede: 'Got a role, a project, or just a question? Write to me directly, or leave a note here.',
+      title: 'Contact',
+      lede: 'The easiest way to reach me is email:',
       name: 'Your name (optional)',
       email: 'Your email, so I can reply (optional)',
       message: 'Your message',
@@ -54,7 +54,7 @@ export const COPY = {
     meta: {
       title: 'Yusuf Anıl Yazıcı — bilgisayar mühendisi',
       description:
-        "İstanbul'da bilgisayar mühendisi. Ürünleri uçtan uca, yapay zeka ajanlarıyla birlikte geliştiriyorum. Deneyim, projeler ve bana nasıl ulaşılır.",
+        "İstanbul'da bilgisayar mühendisi. Nerede çalıştığım, yaptığım birkaç şey ve bana nasıl ulaşılır.",
     },
     nav: {
       other: 'EN',
@@ -66,7 +66,7 @@ export const COPY = {
       portrait: "Yusuf Anıl Yazıcı'nın portresi",
       role: 'Bilgisayar mühendisi',
       place: 'Şişli, İstanbul',
-      lede: 'Ürünleri uçtan uca geliştiriyorum: fikir, backend, frontend, altyapı ve gerçek insanların onları kullandığı o kısım. Bugünlerde bunu yapay zeka ajanlarıyla birlikte yapıyorum.',
+      lede: "Turkish Technology'de yazılım geliştirici olarak çalışıyorum, boş zamanımda da kendi küçük projelerimi yapıyorum.",
       now: 'Şu an',
       nowText: "Turkish Technology'de tam zamanlı",
       hello: 'Merhaba de',
@@ -81,8 +81,8 @@ export const COPY = {
     },
     roots: { title: 'Eğitim' },
     contact: {
-      title: 'Merhaba de',
-      lede: 'Bir pozisyon, bir proje ya da sadece bir sorun mu var? Bana doğrudan yaz ya da buraya not bırak.',
+      title: 'İletişim',
+      lede: 'Bana ulaşmanın en kolay yolu e-posta:',
       name: 'Adın (opsiyonel)',
       email: 'E-postan, cevap verebilmem için (opsiyonel)',
       message: 'Mesajın',

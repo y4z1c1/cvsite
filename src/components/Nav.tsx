@@ -44,8 +44,7 @@ export default function Nav({ lang }: { lang: Lang }) {
   const c = COPY[lang].nav;
   const other: Lang = lang === 'en' ? 'tr' : 'en';
   return (
-    <header className="flex items-center justify-end pt-6">
-      <div className="flex items-center gap-2">
+    <div className="flex shrink-0 items-center gap-2">
         <a
           href={other === 'tr' ? '/tr' : '/'}
           hrefLang={other}
@@ -58,7 +57,6 @@ export default function Nav({ lang }: { lang: Lang }) {
           {c.other}
         </a>
         <ThemeToggle lang={lang} />
-      </div>
-    </header>
+    </div>
   );
 }

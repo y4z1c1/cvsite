@@ -1,17 +1,15 @@
 import type { Metadata, Viewport } from 'next';
-import { Courier_Prime } from 'next/font/google';
+import { Source_Serif_4 } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 import './devices.css';
 import { Providers } from './providers';
 
-// One typeface for everything: Courier Prime, a typewriter face in the
-// Courier New mould, drawn for screens. latin-ext covers ı, ş and ğ.
-const courier = Courier_Prime({
+// One typeface for everything: Source Serif 4. latin-ext covers ı, ş and ğ.
+const serif = Source_Serif_4({
   subsets: ['latin', 'latin-ext'],
-  weight: ['400', '700'],
   style: ['normal', 'italic'],
-  variable: '--font-courier',
+  variable: '--font-serif',
   display: 'swap',
 });
 
@@ -47,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={courier.variable} suppressHydrationWarning>
+    <html lang="en" className={serif.variable} suppressHydrationWarning>
       <head>
         {/* Reveal-on-scroll only hides content once we know JS will reveal it. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

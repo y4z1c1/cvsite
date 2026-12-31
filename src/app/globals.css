@@ -33,8 +33,8 @@
 
   /* The one and only typeface. Tailwind's font-sans/font-mono both resolve to
      it, so no utility can bring a second face back. */
-  --font-sans: var(--font-courier), "Courier New", Courier, monospace;
-  --font-mono: var(--font-courier), "Courier New", Courier, monospace;
+  --font-sans: var(--font-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-serif), Georgia, "Times New Roman", serif;
 }
 
 @layer base {
@@ -126,6 +126,17 @@
     overflow-x: clip;
   }
 
+  /* The page is one screen with nothing to scroll, so on a phone the type
+     comes down a size to fit. */
+  @media (max-width: 639px) {
+    html {
+      font-size: 15px;
+    }
+    body {
+      line-height: 1.45;
+    }
+  }
+
   /* Paper grain over everything, illustrations included — it's what makes
      the flat leaves read as printed rather than vector. */
   body::after {
@@ -156,10 +167,9 @@
 }
 
 @layer components {
-  /* Headings: same face as the body, pulled in a touch so the wide
-     typewriter letters still read as one word at large sizes. */
+  /* Headings: same face as the body, pulled in a touch. */
   .display {
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
 
   /* Small print: dates, taglines, link rows. Same face, in italic. */
@@ -173,7 +183,7 @@
   /* The whole page is one narrow column with room on both sides. */
   .page {
     margin-inline: auto;
-    max-width: 42rem;
+    max-width: 48rem;
     padding-inline: 1.5rem;
   }
   @media (min-width: 640px) {
@@ -223,7 +233,8 @@
   .avatar {
     position: relative;
     display: block;
-    width: clamp(5.5rem, 24vw, 7.5rem);
+    width: 3.5rem;
+    flex-shrink: 0;
     aspect-ratio: 1;
     border-radius: 50%;
     overflow: hidden;
