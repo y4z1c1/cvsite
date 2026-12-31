@@ -1,5 +1,6 @@
 import type { Lang } from '@/content/copy';
 import Hero from './Hero';
+import { delay } from './ui';
 import Projects from './Projects';
 import Work, { Education } from './Work';
 
@@ -17,7 +18,7 @@ export default function Home({ lang }: { lang: Lang }) {
         </div>
         <Projects lang={lang} />
       </main>
-      <footer className="mt-8 hidden sm:block">
+      <footer className="rise mt-8 hidden sm:block" style={delay(0.9)}>
         <p className="label text-ink-faint">© {new Date().getFullYear()} Yusuf Anıl Yazıcı</p>
       </footer>
     </div>

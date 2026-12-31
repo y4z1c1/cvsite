@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 // The few glyphs the page needs, drawn in the same stroke weight as the
 // illustrations instead of pulling in an icon library.
 
@@ -16,5 +18,31 @@ export function ExternalLink({ href, children, className = '' }: { href: string;
       {children}
       <Arrow dir="up-right" className="h-[0.8em] w-[0.8em] opacity-60" />
     </a>
+  );
+}
+
+/** Inline style that starts an element's `.rise` (or line draw) `s` seconds in. */
+export const delay = (s: number) => ({ '--rise-delay': `${s.toFixed(2)}s` }) as CSSProperties;
+
+/**
+ * A logo tile. `file` is a name in /public/logos; without one the tile shows
+ * the name's initial. With `href` the tile is a link (labelled with the
+ * name); without, it is decoration next to the name it sits beside.
+ */
+export function Logo({ file, name, href }: { file?: string; name: string; href?: string }) {
+  const mark = file ? (
+    // eslint-disable-next-line @next/next/no-img-element -- tiny pre-sized logo
+    <img src={`/logos/${file}`} alt="" width={32} height={32} decoding="async" />
+  ) : (
+    name[0]
+  );
+  return href ? (
+    <a className="logo" href={href} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>
+      {mark}
+    </a>
+  ) : (
+    <span className="logo" aria-hidden>
+      {mark}
+    </span>
   );
 }
