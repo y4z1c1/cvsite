@@ -2,14 +2,14 @@ import { COPY, type Lang } from '@/content/copy';
 import { LINKS } from '@/lib/links';
 import Avatar from './Avatar';
 import Nav from './Nav';
-import { ExternalLink } from './ui';
+import { delay, ExternalLink } from './ui';
 
 // Who I am, in a few plain lines: portrait, name, one sentence, links.
 export default function Hero({ lang }: { lang: Lang }) {
   const c = COPY[lang].hero;
   return (
     <header>
-      <div className="flex items-center gap-3">
+      <div className="rise flex items-center gap-3">
         <Avatar alt={c.portrait} />
         <div className="min-w-0 flex-1">
           <h1 className="display text-[1.1rem] font-bold sm:text-[1.25rem] leading-tight">Yusuf Anıl Yazıcı</h1>
@@ -24,9 +24,11 @@ export default function Hero({ lang }: { lang: Lang }) {
         <Nav lang={lang} />
       </div>
 
-      <p className="mt-4 text-ink-soft">{c.lede}</p>
+      <p className="rise mt-4 text-ink-soft" style={delay(0.1)}>
+        {c.lede}
+      </p>
 
-      <div className="label mt-3 flex flex-wrap gap-x-5 gap-y-1 text-ink-soft">
+      <div className="label rise mt-3 flex flex-wrap gap-x-5 gap-y-1 text-ink-soft" style={delay(0.2)}>
         <a className="link" href={LINKS.cv} download="yusuf-anil-yazici-cv.pdf">
           {c.cv}
         </a>

@@ -15,7 +15,7 @@ export type Project = {
    * count for `metricKey` arrives from /api/stats. Stats without a `metricKey`
    * are static by definition.
    */
-  stats: { value: number; metricKey?: MetricKey; label: L10n }[];
+  stats: { value: number; metricKey?: MetricKey; label: L10n; /** shorter label for the one-line stats row */ short?: L10n }[];
   links: { label: string; url: string }[];
   /** Screenshot shown in a device frame. Files live in /public/projects. */
   shot?: { device: 'laptop' | 'tv'; src: string; phone?: string };
@@ -41,8 +41,8 @@ export const PROJECTS: Project[] = [
     // `clubReviews` is disjoint from it.
     stats: [
       { value: 7036, metricKey: 'users', label: { en: 'users', tr: 'kullanıcı' } },
-      { value: 19315, metricKey: 'courseTeacherReviews', label: { en: 'course & teacher reviews', tr: 'ders & hoca yorumu' } },
-      { value: 59004, metricKey: 'forumPosts', label: { en: 'forum posts', tr: 'forum gönderisi' } },
+      { value: 19315, metricKey: 'courseTeacherReviews', label: { en: 'course & teacher reviews', tr: 'ders & hoca yorumu' }, short: { en: 'reviews', tr: 'yorum' } },
+      { value: 59004, metricKey: 'forumPosts', label: { en: 'forum posts', tr: 'forum gönderisi' }, short: { en: 'posts', tr: 'gönderi' } },
       { value: 4425, metricKey: 'courses', label: { en: 'courses', tr: 'ders' } },
       { value: 2059, metricKey: 'teachers', label: { en: 'teachers', tr: 'hoca' } },
       { value: 2027, metricKey: 'clubReviews', label: { en: 'club reviews', tr: 'kulüp yorumu' } },
