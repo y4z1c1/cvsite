@@ -3,6 +3,7 @@ import Hero from './Hero';
 import { delay } from './ui';
 import Projects from './Projects';
 import Work, { Education } from './Work';
+import Year from './Year';
 
 // The whole site is one screen: who I am on top, then work and education
 // beside projects (stacked on a phone). Nothing to scroll. <html lang> comes
@@ -19,7 +20,7 @@ export default function Home({ lang }: { lang: Lang }) {
         <Projects lang={lang} />
       </main>
       <footer className="rise mt-8 hidden sm:block" style={delay(0.9)}>
-        <p className="label text-ink-faint">© {new Date().getFullYear()} Yusuf Anıl Yazıcı</p>
+        <p className="label text-ink-faint">© <Year built={new Date().getFullYear()} /> Yusuf Anıl Yazıcı</p>
       </footer>
     </div>
   );
